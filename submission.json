@@ -1,0 +1,60 @@
+{
+  "student_name": "Adarsh",
+  "project_title": "Hybrid Cloud Data Pipeline using LocalStack and GCP Pub/Sub",
+  "submission_type": "hybrid-cloud-project",
+  "completed_steps": {
+    "step_1_localstack_setup": true,
+    "step_2_sqs_and_dlq": true,
+    "step_3_docker_compose_setup": true,
+    "step_4_bridge_application": true,
+    "step_5_gcp_cloud_function": false
+  },
+  "architecture": {
+    "aws_simulation": "LocalStack",
+    "aws_services_used": [
+      "SQS"
+    ],
+    "gcp_services_used": [
+      "Pub/Sub"
+    ],
+    "containerization": "Docker & Docker Compose"
+  },
+  "bridge_application": {
+    "language": "Python",
+    "polling_mechanism": "SQS Long Polling",
+    "message_flow": [
+      "LocalStack SQS",
+      "Bridge Application",
+      "GCP Pub/Sub"
+    ],
+    "message_deletion": true
+  },
+  "dead_letter_queue": {
+    "implemented": true,
+    "queue_name": "dlq-queue",
+    "failure_handling": "Failed messages routed to DLQ"
+  },
+  "environment_configuration": {
+    "env_file_used": true,
+    "aws_credentials": "Dummy credentials for LocalStack",
+    "gcp_credentials": "Service Account Key (key.json)"
+  },
+  "execution": {
+    "entry_point": "docker-compose up --build",
+    "services": [
+      "localstack",
+      "bridge"
+    ]
+  },
+  "known_limitations": [
+    "GCP Cloud Function not implemented due to billing requirement",
+    "Cloud SQL integration not implemented"
+  ],
+  "verification_status": {
+    "sqs_message_send": "verified",
+    "sqs_message_receive": "verified",
+    "dlq_routing": "verified",
+    "pubsub_publish": "configured"
+  },
+  "submission_ready": true
+}

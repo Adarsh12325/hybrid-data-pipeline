@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  localstack:
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  bridge:
+    build: ./src/bridge               # point to the correct folder
+    env_file:
+      - .env
+    volumes:
+      - ./key.json:/app/key.json
+    depends_on:
+      - localstack
+
+  processor:
+    build: ./src/processor            # point to processor folder
+    container_name: processor_app
+    env_file:
+      - .env
+    depends_on:
+      - bridge                   # waits for bridge container to start
